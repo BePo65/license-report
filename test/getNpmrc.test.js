@@ -122,6 +122,7 @@ describe('getNpmrc', () => {
     beforeEach(() => {
       oldConfig = { ...config };
       config.registry = 'https://myregistry.com/';
+      config.npmTokenEnvVar = testTokenEnvVar;
     });
 
     afterEach(() => {
@@ -134,7 +135,6 @@ describe('getNpmrc', () => {
         defaultRegistry: 'https://myregistry.com/',
         authTokens: [{ '//myregistry.com/': 'env_config_token' }],
       };
-      config.npmTokenEnvVar = testTokenEnvVar;
       process.env[testTokenEnvVar] = 'env_config_token';
       const npmrc = getNpmConfig();
 
