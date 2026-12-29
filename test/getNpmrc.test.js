@@ -115,6 +115,43 @@ describe('getNpmrc', () => {
     });
   });
 
+  describe('using "registry" from configuration', () => {
+    const testTokenEnvVar = 'TEST_NPM_TOKEN_FOR_CONFIG_REG';
+    let oldConfig;
+
+    beforeEach(() => {
+      oldConfig = { ...config };
+      config.registry = 'https://myregistry.com/';
+    });
+
+    afterEach(() => {
+      delete process.env[testTokenEnvVar];
+      Object.assign(config, oldConfig);
+    });
+
+    it('should use it as default registry, with the auth token from env var', () => {
+      const expected = {
+        defaultRegistry: 'https://myregistry.com/',
+        authTokens: [{ '//myregistry.com/': 'env_config_token' }],
+      };
+      config.npmTokenEnvVar = testTokenEnvVar;
+      process.env[testTokenEnvVar] = 'env_config_token';
+      const npmrc = getNpmConfig();
+
+      assert.deepEqual(npmrc, expected);
+    });
+
+    it('should use it if .npmrc has no default registry', () => {
+      const expected = {
+        defaultRegistry: 'https://myregistry.com/',
+      };
+      config.useNpmrc = true;
+      const npmrc = getNpmConfig(npmrcPathWithoutContent);
+
+      assert.deepEqual(npmrc, expected);
+    });
+  });
+
   describe('using NPM_CONFIG_REGISTRY environment variable for registry', () => {
     it('should use NPM_CONFIG_REGISTRY if set', () => {
       const expected = {
