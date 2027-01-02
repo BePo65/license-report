@@ -1,6 +1,6 @@
 {
   "name": "license-report",
-  "version": "6.8.6",
+  "version": "6.9.0",
   "description": "creates a short report about project's dependencies (license, url etc)",
   "main": "index.js",
   "scripts": {
@@ -30,7 +30,7 @@
     "debug": "^4.4.3",
     "eol": "^0.10.0",
     "find-up-simple": "^1.0.1",
-    "got": "^16.2.0",
+    "got": "^16.3.2",
     "ini": "^7.0.0",
     "rc": "^1.2.8",
     "semver": "^7.8.6",
@@ -39,13 +39,13 @@
     "visit-values": "^2.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "commit-and-tag-version": "^13.5.0",
+    "@biomejs/biome": "2.6.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "commit-and-tag-version": "^13.6.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "nock": "^15.0.6"
+    "lint-staged": "^17.7.1",
+    "nock": "^15.0.7"
   },
   "engines": {
     "node": ">=22"

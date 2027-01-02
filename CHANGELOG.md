@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [6.9.0](https://github.com/bepo65/license-report/compare/v6.8.6...v6.9.0) (2027-01-02)
+
+### Features
+
+* update minimum required node version to v22 ([266f1a4](https://github.com/bepo65/license-report/commit/266f1a44ca4722d73777f11d1647832dc0314553))
+
+### Bug Fixes
+
+* use the registry option again ([1191cac](https://github.com/bepo65/license-report/commit/1191caced72b35946571a0b5c3db6ccfad7d47dd))
+
 ## [6.8.6](https://github.com/bepo65/license-report/compare/v6.8.5...v6.8.6) (2026-10-09)
 
 ### Bug Fixes
